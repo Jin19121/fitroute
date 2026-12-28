@@ -18,6 +18,7 @@ import com.fitroute.global.ai.GeminiClient;
 import com.fitroute.global.ai.GeminiPromptBuilder;
 import com.fitroute.global.ai.GeminiResponseParser;
 import com.fitroute.global.enums.PlanItemCategory;
+import com.fitroute.global.enums.PlanItemSource;
 import com.fitroute.global.enums.PlanItemStatus;
 import com.fitroute.global.enums.PlanItemType;
 import com.fitroute.global.event.DashboardCacheEvictEvent;
@@ -167,6 +168,7 @@ public class DailyPlanService {
                                 .dailyPlan(dailyPlan).date(today)
                                 .type(req.getType()).category(req.getCategory())
                                 .calories(req.getCalories()).status(itemStatus)
+                                .source(PlanItemSource.USER)
                                 .build();
 
                 if (req.getType() == PlanItemType.MEAL) {
@@ -275,6 +277,7 @@ public class DailyPlanService {
                                         .fat(food.getFat())
                                         .carbs(food.getCarbs())
                                         .status(PlanItemStatus.PENDING)
+                                        .source(PlanItemSource.AI)
                                         .build();
                 }).filter(Objects::nonNull).toList();
         }
@@ -299,6 +302,7 @@ public class DailyPlanService {
                                                         .fat(food.getFat())
                                                         .carbs(food.getCarbs())
                                                         .status(PlanItemStatus.PENDING)
+                                                        .source(PlanItemSource.AI)
                                                         .build()));
                 }
                 return items;

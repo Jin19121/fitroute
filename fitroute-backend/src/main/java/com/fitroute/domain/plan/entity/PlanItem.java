@@ -2,6 +2,7 @@
 package com.fitroute.domain.plan.entity;
 
 import com.fitroute.global.enums.PlanItemCategory;
+import com.fitroute.global.enums.PlanItemSource;
 import com.fitroute.global.enums.PlanItemStatus;
 import com.fitroute.global.enums.PlanItemType;
 import jakarta.persistence.*;
@@ -45,6 +46,11 @@ public class PlanItem {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private PlanItemStatus status = PlanItemStatus.PENDING;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(name = "source", nullable = false, length = 10)
+    private PlanItemSource source = PlanItemSource.AI;
 
     private String foodName;
     private String exerciseName;
