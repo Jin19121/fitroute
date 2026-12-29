@@ -200,7 +200,8 @@ public class LogService {
         int consumedCalories = logItems.stream()
                 .filter(li ->
                         li.getType() == PlanItemType.MEAL
-                                && li.getStatus() == PlanItemStatus.COMPLETED
+                                && (li.getStatus() == PlanItemStatus.COMPLETED
+                                        || li.getStatus() == PlanItemStatus.PARTIAL)
                 )
                 .mapToInt(li ->
                         li.getActualCalories() != null
@@ -212,7 +213,8 @@ public class LogService {
         int burnedCalories = logItems.stream()
                 .filter(li ->
                         li.getType() == PlanItemType.WORKOUT
-                                && li.getStatus() == PlanItemStatus.COMPLETED
+                                && (li.getStatus() == PlanItemStatus.COMPLETED
+                                        || li.getStatus() == PlanItemStatus.PARTIAL)
                 )
                 .mapToInt(li ->
                         li.getActualCalories() != null

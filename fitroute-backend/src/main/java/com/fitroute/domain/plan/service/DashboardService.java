@@ -179,11 +179,13 @@ public class DashboardService {
                         log.debug("[Dashboard] Log 집계 사용 - consumed={}, burned={}", consumedCalories, burnedCalories);
                 } else {
                         consumedCalories = meals.stream()
-                                        .filter(i -> i.getStatus() == PlanItemStatus.COMPLETED)
+                                        .filter(i -> i.getStatus() == PlanItemStatus.COMPLETED
+                                                        || i.getStatus() == PlanItemStatus.PARTIAL)
                                         .mapToInt(PlanItem::getEffectiveCalories)
                                         .sum();
                         burnedCalories = workouts.stream()
-                                        .filter(i -> i.getStatus() == PlanItemStatus.COMPLETED)
+                                        .filter(i -> i.getStatus() == PlanItemStatus.COMPLETED
+                                                        || i.getStatus() == PlanItemStatus.PARTIAL)
                                         .mapToInt(PlanItem::getEffectiveCalories)
                                         .sum();
                         log.debug("[Dashboard] PlanItem Fallback 집계 - consumed={}, burned={}", consumedCalories,

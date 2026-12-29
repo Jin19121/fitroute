@@ -209,7 +209,7 @@ public class ReportService {
                 // ★ Log에 burnedCalories가 집계돼 있으면 그것을 사용
                 int burnedKcal = dayLog != null && dayLog.getBurnedCalories() > 0
                                 ? dayLog.getBurnedCalories()
-                                : done.stream().mapToInt(PlanItem::getEffectiveCalories).sum();
+                                : workouts.stream().filter(this::isRecorded).mapToInt(PlanItem::getEffectiveCalories).sum();
 
                 List<String> names = done.stream().map(PlanItem::getEffectiveName).toList();
 
@@ -243,7 +243,7 @@ public class ReportService {
                 // Fallback: PlanItem 직접 집계
                 List<PlanItem> recorded = items.stream()
                                 .filter(i -> i.getType() == PlanItemType.MEAL)
-                                .filter(this::isCompleted)
+                                .filter(this::isRecorded)
                                 .toList();
 
                 if (recorded.isEmpty())
@@ -298,7 +298,7 @@ public class ReportService {
 
                 long doneCount = workouts.stream().filter(this::isCompleted).count();
                 int burnedKcal = workoutItems.stream()
-                                .filter(wi -> "COMPLETED".equals(wi.getStatus()))
+                                .filter(wi -> "COMPLETED".equals(wi.getStatus()) || "PARTIAL".equals(wi.getStatus()))
                                 .mapToInt(DailyReportResponse.WorkoutItem::getActualCalories).sum();
 
                 String status = doneCount == 0 ? "NONE"
@@ -321,7 +321,7 @@ public class ReportService {
 
                 int target = plan.getCalorieTarget() != null ? plan.getCalorieTarget() : 0;
                 List<PlanItem> meals = items.stream().filter(i -> i.getType() == PlanItemType.MEAL).toList();
-                List<PlanItem> recorded = meals.stream().filter(this::isCompleted).toList();
+                List<PlanItem> recorded = meals.stream().filter(this::isRecorded).toList();
 
                 int consumed = recorded.stream().mapToInt(i -> {
                         LogItem li = logItemMap.get(i.getId());
@@ -428,6 +428,11 @@ public class ReportService {
 
         private boolean isCompleted(PlanItem item) {
                 return item.getStatus() == PlanItemStatus.COMPLETED;
+        }
+
+        private boolean isRecorded(PlanItem item) {
+                return item.getStatus() == PlanItemStatus.COMPLETED
+                                || item.getStatus() == PlanItemStatus.PARTIAL;
         }
 
         private String toDayOfWeekKr(LocalDate date) {
