@@ -171,6 +171,11 @@ public class PlanItem {
         // ★ 시니어 가이드 기반 보완: clearModifiedFields() 호출 제거하여 수정 데이터 보존
     }
 
+    public void partial() {
+        this.status = PlanItemStatus.PARTIAL;
+        this.statusUpdatedAt = LocalDateTime.now();
+    }
+
     // PHASE 2에서 소거할 예정이므로 메서드 원형은 유지
     // private void clearModifiedFields() {
     // this.modifiedName = null;

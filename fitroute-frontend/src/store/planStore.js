@@ -15,7 +15,7 @@ import { getTodayPlan, patchPlanItem } from '../api/diet';
  */
 function recalculateMealSummary(meals, targetCaloriesPerDay) {
     const consumed = meals
-        .filter((m) => m.status === 'COMPLETED')
+        .filter((m) => m.status === 'COMPLETED' || m.status === 'PARTIAL')
         .reduce((sum, m) => sum + (m.effectiveCalories ?? m.calories ?? 0), 0);
 
     const remaining = Math.max(0, (targetCaloriesPerDay ?? 0) - consumed);
@@ -62,6 +62,19 @@ function buildOptimisticPatch(action, fields) {
         case 'COMPLETE_WITH_MODIFY': {
             // 수정 + 완수
             const patch = { status: 'COMPLETED', isModified: true };
+            if (modifiedName != null) patch.effectiveName = modifiedName;
+            if (modifiedCalories != null) patch.effectiveCalories = modifiedCalories;
+            if (modifiedProtein != null) patch.protein = modifiedProtein;
+            if (modifiedCarbs != null) patch.carbs = modifiedCarbs;
+            if (modifiedFat != null) patch.fat = modifiedFat;
+            if (modifiedSets != null) patch.sets = modifiedSets;
+            if (modifiedReps != null) patch.reps = modifiedReps;
+            return patch;
+        }
+
+        case 'PARTIAL': {
+            // 부분완수 — 일부만 수행, 수정값 있으면 함께 반영
+            const patch = { status: 'PARTIAL', isModified: true };
             if (modifiedName != null) patch.effectiveName = modifiedName;
             if (modifiedCalories != null) patch.effectiveCalories = modifiedCalories;
             if (modifiedProtein != null) patch.protein = modifiedProtein;

@@ -125,6 +125,22 @@ public class DashboardService {
                                 item.complete();
                         }
                         case RESET -> item.resetToPending();
+                        case PARTIAL -> {
+                                if (req.getModifiedName() != null || req.getModifiedCalories() != null
+                                                || req.getModifiedProtein() != null || req.getModifiedCarbs() != null
+                                                || req.getModifiedFat() != null || req.getModifiedSets() != null
+                                                || req.getModifiedReps() != null) {
+                                        item.modify(
+                                                        req.getModifiedName(),
+                                                        req.getModifiedCalories(),
+                                                        req.getModifiedProtein(),
+                                                        req.getModifiedCarbs(),
+                                                        req.getModifiedFat(),
+                                                        req.getModifiedSets(),
+                                                        req.getModifiedReps());
+                                }
+                                item.partial();
+                        }
                         default -> throw new IllegalArgumentException(
                                         "지원하지 않는 action: " + req.getAction());
                 }

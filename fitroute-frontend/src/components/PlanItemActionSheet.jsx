@@ -28,6 +28,12 @@ const BackIcon = () => (
         <path d="M10 3L5 8L10 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
 );
+const PartialIcon = () => (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="6.5" stroke="#1a7a4d" strokeWidth="1.6" />
+        <path d="M9 2.5A6.5 6.5 0 019 15.5Z" fill="#1a7a4d" />
+    </svg>
+);
 
 // ─── 수정 폼 — 식단 ──────────────────────────────
 function MealEditForm({ item, onSubmit, onBack }) {
@@ -116,6 +122,12 @@ function MealEditForm({ item, onSubmit, onBack }) {
                 수정 후 완수
             </button>
             <button
+                onClick={() => handleSubmit('PARTIAL')}
+                className="w-full bg-[#eef7f1] text-[#1a7a4d] border border-[#bfe3cd] text-[13px] font-semibold py-3 rounded-xl"
+            >
+                부분완수
+            </button>
+            <button
                 onClick={() => handleSubmit('MODIFY')}
                 className="w-full bg-[#fff8e6] text-[#b55a00] border border-[#f5e0b0] text-[13px] font-semibold py-3 rounded-xl"
             >
@@ -197,6 +209,12 @@ function WorkoutEditForm({ item, onSubmit, onBack }) {
                 className="w-full bg-blue-500 text-white text-[13px] font-semibold py-3 rounded-xl mt-1"
             >
                 수정 후 완수
+            </button>
+            <button
+                onClick={() => handleSubmit('PARTIAL')}
+                className="w-full bg-[#eef7f1] text-[#1a7a4d] border border-[#bfe3cd] text-[13px] font-semibold py-3 rounded-xl"
+            >
+                부분완수
             </button>
             <button
                 onClick={() => handleSubmit('MODIFY')}
@@ -310,6 +328,15 @@ export default function PlanItemActionSheet({ item, onClose, onApply }) {
                             iconBg="bg-[#fff8e6]"
                             onClick={() => setView(isMeal ? "editMeal" : "editWorkout")}
                         />
+                        {item.status !== "PARTIAL" && (
+                            <ActionBtn
+                                icon={<PartialIcon />}
+                                label="부분완수"
+                                desc="일부만 했어요 (실제 양 입력)"
+                                iconBg="bg-[#eef7f1]"
+                                onClick={() => setView(isMeal ? "editMeal" : "editWorkout")}
+                            />
+                        )}
                         {isProcessed && (
                             <ActionBtn
                                 icon={<UndoIcon />}
